@@ -1,0 +1,2 @@
+Symbol,EXPIERY,ExpType,OptionType,Strike,Quantity,EntryPrice,Stoploss,Target,StartTime,Stoptime,UseReentry
+NIFTY,28-08-2025,Monthly,CE,24600,75,100,5,5,9:25:00,23:30:00,TRUE

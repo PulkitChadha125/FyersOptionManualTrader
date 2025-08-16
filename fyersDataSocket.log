@@ -1,0 +1,4 @@
+{"level":"ERROR","location":"[__symbol_conversion:1352] data_ws","message":{"code":-300,"message":"Please provide a valid symbol","s":"error","type":"sub","invalid_symbols":[""]},"timestamp":"2025-08-15 19:22:39,970+0530","service":"FyersDataSocket"}
+{"level":"ERROR","location":"[__symbol_conversion:1352] data_ws","message":{"code":-300,"message":"Please provide a valid symbol","s":"error","type":"sub","invalid_symbols":[""]},"timestamp":"2025-08-15 19:26:07,997+0530","service":"FyersDataSocket"}
+{"level":"ERROR","location":"[__symbol_conversion:1352] data_ws","message":{"code":-300,"message":"Please provide a valid symbol","s":"error","type":"sub","invalid_symbols":["NSE:NIFTY28Aug202524600CE"]},"timestamp":"2025-08-15 19:28:14,314+0530","service":"FyersDataSocket"}
+{"level":"ERROR","location":"[<lambda>:1663] data_ws","message":"Connection to remote host was lost.","timestamp":"2025-08-15 19:32:19,312+0530","service":"FyersDataSocket"}
