@@ -9,6 +9,8 @@ import traceback
 import sys
 from FyresIntegration import *
 
+# https://api-t1.fyers.in/api/v3/generate-authcode?client_id=9Z1CPDN4XR-100&redirect_uri=https://www.google.co.in/&response_type=code&state=sample_state
+
 def normalize_time_to_timeframe(current_time, timeframe_minutes):
     """
     Normalize time to the specified timeframe interval.
@@ -158,20 +160,26 @@ def get_user_settings():
                 fyers_symbol = f"NSE:{symbol}{new_date_string}{Strike}{OptionType}"
                 print(f"fyers_symbol: {fyers_symbol}")
             if ExpType == "Weekly":
-                # For weekly options, use the date from CSV in format "29-05-2025"
+                # For weekly options, construct symbol as SYMBOL + YY + M + DD + STRIKE + OPTIONTYPE
+                # Example: NIFTY2590225000CE for 2025-09-02
                 try:
-                    # Parse the date from CSV format "29-05-2025"
                     expiry_date = datetime.strptime(expiry, "%d-%m-%Y")
-                    # Format as {YY}{M}{dd} (e.g., 25JUN15 for June 15, 2025)
-                    expiry_formatted = expiry_date.strftime('%y%b%d').upper()
+                    year_yy = expiry_date.strftime('%y')              # e.g., '25'
+                    month_m = str(int(expiry_date.strftime('%m')))     # e.g., '9' (no leading zero)
+                    day_dd = expiry_date.strftime('%d')                # e.g., '02'
+                    expiry_formatted = f"{year_yy}{month_m}{day_dd}"
                     print(f"Weekly expiry from CSV: {expiry_formatted}")
+                    # Final desired format: NIFTY2590225000CE (no 'NSE:' prefix)
                     fyers_symbol = f"NSE:{symbol}{expiry_formatted}{Strike}{OptionType}"
                     print(f"fyers_symbol: {fyers_symbol}")
                 except ValueError as e:
                     print(f"Invalid expiry date format: {expiry}. Error: {e}")
 
+            # Create a unique key per row to support duplicate symbols (e.g., CE and PE rows for NIFTY)
+            unique_key = f"{symbol}_{OptionType}_{Strike}"
+
             symbol_dict = {
-                "Symbol": symbol, "unique_key": f"{symbol}_",
+                "Symbol": symbol, "unique_key": unique_key,
                 "Expiry": expiry,"ExpType":row['ExpType'],"OptionType":row['OptionType']
                 ,"Strike":row['Strike'],"EntryPrice":row['EntryPrice'],"Stoploss":row['Stoploss'],
                 "Quantity": int(row['Quantity']),"StoplossValue":None,"TargetValue":None,# Add tick size to symbol dictionary
@@ -231,6 +239,8 @@ def main_strategy():
             print("FyresLtp: ",params["FyresLtp"])
             print("EntryPrice: ",params["EntryPrice"])
             print("Stoploss: ",params["Stoploss"])
+            print("unique_key: ",unique_key)
+            print("-"*50)
             
             if  params["Trade"]==None and params["Trade"]!="NOMORETRADES" and params["FyresLtp"] >0 and params["FyresLtp"] >= params["EntryPrice"]:
                 print(f"Buy {symbol_name} at {params['FyresLtp']}")
